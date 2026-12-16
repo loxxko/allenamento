@@ -76,7 +76,7 @@ const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12)},d
 const monday=s=>{const d=D(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const MUS={petto:'Petto',dorso:'Dorso',deltLat:'Delt. laterali',deltPost:'Delt. posteriori',deltAnt:'Delt. anteriori',bicipiti:'Bicipiti',tricipiti:'Tricipiti',quadricipiti:'Quadricipiti',femorali:'Femorali',glutei:'Glutei',adduttori:'Adduttori',abduttori:'Abduttori',polpacci:'Polpacci',addome:'Addome'};
-const PLAN0={"v":3,"days":{
+const PLAN0={"v":4,"days":{
 "A":{"name":"Torso A","focus":"Panca, dorso, petto completo, deltoidi","warm":12,"ex":[
 {"id":"panca","name":"Panca piana","sets":3,"lo":5,"hi":8,"rest":180,"rir":[2,2,1],"inc":2.5,"bar":true,"unit":"kg totali, bilanciere incluso","m":{"petto":1,"tricipiti":0.5,"deltAnt":0.5},"ramp":[[0.4,8],[0.6,5],[0.75,3],[0.9,1]],"cue":"Scapole addotte e depresse, piedi fermi, discesa in 2 s fino al petto basso. Col bilanciere usa i fermi di sicurezza o uno spotter.","why":"Va per prima, da fresco. Bilanciere e multipower hanno due storici separati: i carichi non sono confrontabili.","alt":["Chest press"],"pick":[{"v":"","l":"Bilanciere"},{"v":"Panca piana al multipower","l":"Multipower","unit":"kg di dischi, totale dei due lati","inc":2.5,"rir":[2,1,0]}]},
 {"id":"row","name":"T-bar row con petto in appoggio","sets":3,"lo":6,"hi":10,"rest":150,"rir":[2,1,0],"inc":2.5,"unit":"kg di dischi caricati","m":{"dorso":1,"bicipiti":0.5,"deltPost":0.5},"ramp":[[0.6,6]],"cue":"Petto sempre a contatto, tira i gomiti verso le anche, un istante di fermo in alto.","why":"L'appoggio toglie lavoro ai lombari, che il giorno dopo servono per lo squat.","alt":["Rematore al multipower con petto su panca","Row machine"]},
@@ -91,7 +91,7 @@ const PLAN0={"v":3,"days":{
 "B":{"name":"Limbs A","focus":"Squat, femorali, adduttori, poi braccia","warm":13,"ex":[
 {"id":"squat","name":"Squat con bilanciere","sets":3,"lo":5,"hi":8,"rest":180,"rir":[2,2,1],"inc":2.5,"bar":true,"unit":"kg totali, bilanciere incluso","m":{"quadricipiti":1,"glutei":1,"adduttori":0.5},"ramp":[[0.4,8],[0.6,5],[0.75,3],[0.9,1]],"cue":"Almeno al parallelo, stessa profondità in ogni serie. Barre di sicurezza sempre montate. Mai a cedimento.","why":"Va per primo, da fresco, non dopo il lavoro per le braccia.","alt":["Hack squat","Squat al multipower"]},
 {"id":"curlsed","name":"Leg curl seduto","sets":3,"lo":8,"hi":12,"rest":120,"rir":[1,1,0],"inc":2.5,"unit":"kg sul pacco pesi","m":{"femorali":1},"ramp":[[0.6,6]],"cue":"Busto leggermente in avanti, ginocchia allineate al perno, ritorno in 2–3 s.","why":"Lavora i femorali in allungamento: meglio della versione sdraiata.","alt":["Leg curl sdraiato"]},
-{"id":"legext","name":"Leg extension","sets":3,"lo":10,"hi":15,"rest":90,"rir":[1,1,0],"inc":2.5,"unit":"kg sul pacco pesi","m":{"quadricipiti":1},"cue":"Schienale reclinato se possibile, 1 s di tenuta in alto, discesa controllata.","why":"Il retto femorale cresce poco con lo squat: serve l'estensione del ginocchio.","alt":["Leg extension unilaterale"]},
+{"id":"legext","name":"Leg extension monopodalica","was":["Leg extension","Leg extension unilaterale"],"uni":true,"sets":3,"lo":10,"hi":15,"rest":90,"rir":[1,1,0],"inc":2.5,"unit":"kg sul pacco pesi","m":{"quadricipiti":1},"cue":"Parti dalla gamba più debole, poi subito l'altra con le stesse rep: il recupero inizia dopo la seconda. Schienale reclinato se possibile, 1 s di tenuta in alto, discesa controllata. Registra la gamba più debole.","why":"Il retto femorale cresce poco con lo squat: serve l'estensione del ginocchio. Una gamba alla volta si vede se un lato è più debole.","alt":["Leg extension a due gambe"]},
 {"id":"adduct","name":"Adductor machine","sets":3,"lo":10,"hi":15,"rest":60,"rir":[1,1,0],"inc":5,"unit":"kg sul pacco pesi","m":{"adduttori":1},"cue":"Apertura massima comoda, ritorno lento.","why":"Un solo giorno a settimana: il Limbs B ha già l'RDL e la pressa.","alt":["Adduzione al cavo"]},
 {"id":"calfst","name":"Calf in piedi","sets":4,"lo":8,"hi":12,"rest":75,"rir":[1,1,1,0],"inc":5,"unit":"kg sul pacco pesi","m":{"polpacci":1},"cue":"Ginocchia tese, 1–2 s di allungamento in basso, niente rimbalzo.","why":"A ginocchio teso il gastrocnemio lavora in allungamento.","alt":["Calf alla pressa, ginocchia tese","Calf al multipower su rialzo"]},
 {"id":"curlB","name":"Curl al cavo con barra","sets":3,"lo":8,"hi":12,"rest":15,"rir":[1,1,0],"ss":"1","unit":"kg sul pacco pesi","inc":2.5,"m":{"bicipiti":1},"cue":"Gomiti ai fianchi, polsi neutri, ritorno in 2 s.","why":"Tensione costante, facile da progredire.","alt":["Curl con bilanciere EZ"],"pick":[{"v":"","l":"Cavo"},{"v":"Curl con manubri su panca inclinata","l":"Manubri","unit":"kg per manubrio","inc":1}]},
@@ -123,20 +123,20 @@ const PLAN0={"v":3,"days":{
 }};let PLAN=PLAN0;
 /* ---- stato ---- */
 const S={ses:{},coach:[],cfg:{steps:{},start:{}},meta:{},copie:[],tab:'oggi',day:null,open:null,prEx:null,hist:null,draft:{},pre:rd('reg1.pre')||{},db:null,dbState:'wait'};
-const key=(id,v)=>id+(v?'|'+v:'');
-const exOf=(day,id,v)=>{const e=PLAN.days[day]?.ex.find(x=>x.id===id);if(!e)return null;const p=v&&e.pick?.find(x=>x.v===v),k=key(id,v),st=S.cfg.start?.[k];
-  return{...e,...(v?{start:null,bar:false,unit:'kg, sempre con lo stesso criterio',...(p||{}),full:v}:{full:e.name}),v:v||'',inc:S.cfg.steps?.[k]||p?.inc||e.inc,...(st?{start:st.kg,sr:st.reps,mine:true}:{})}};
+const cur=(id,v)=>v&&!Object.values(PLAN.days).some(d=>d.ex.some(e=>e.id===id&&e.was?.includes(v)))?v:'',key=(id,v)=>(v=cur(id,v),id+(v?'|'+v:''));
+const exOf=(day,id,v)=>{const e=PLAN.days[day]?.ex.find(x=>x.id===id);if(!e)return null;v=cur(id,v);const p=v&&e.pick?.find(x=>x.v===v),k=key(id,v),st=S.cfg.start?.[k];
+  return{...e,...(v?{start:null,bar:false,uni:false,unit:'kg, sempre con lo stesso criterio',...(p||{}),full:v}:{full:e.name}),v:v||'',inc:S.cfg.steps?.[k]||p?.inc||e.inc,...(st?{start:st.kg,sr:st.reps,mine:true}:{})}};
 const vl=(e,v)=>v||e?.pick?.[0].l||'',lastVar=e=>{if(!e.pick)return null;for(const s of sess().reverse()){const i=s.items?.[e.id];if(s.status==='done'&&i?.sets?.length)return i.var||null}return null};
 const preIt=d=>{const o={};for(const e of PLAN.days[d].ex){const v=lastVar(e);if(v)o[e.id]={var:v,note:'',sets:[]}}return o};
 const exS=(s,id)=>exOf(s.day,id,s.items[id]?.var||'');
-const allEx=()=>Object.entries(PLAN.days).flatMap(([d,o])=>o.ex.flatMap(e=>{const vs=new Set(['',...(e.pick||[]).map(x=>x.v)]);for(const s of sess())if(s.items?.[e.id]?.sets?.length)vs.add(s.items[e.id].var||'');return[...vs].map(v=>({d,v,k:key(e.id,v),e:exOf(d,e.id,v)}))}));
+const allEx=()=>Object.entries(PLAN.days).flatMap(([d,o])=>o.ex.flatMap(e=>{const vs=new Set(['',...(e.pick||[]).map(x=>x.v)]);for(const s of sess())if(s.items?.[e.id]?.sets?.length)vs.add(cur(e.id,s.items[e.id].var));return[...vs].map(v=>({d,v,k:key(e.id,v),e:exOf(d,e.id,v)}))}));
 const sess=()=>Object.values(S.ses).filter(s=>!s.deleted).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.startedAt||0)-(b.startedAt||0));
 const active=()=>sess().filter(s=>s.status==='open').pop();
 const week=date=>{const f=sess()[0];return f&&f.date<=date?Math.round((monday(date)-monday(f.date))/6048e5)+1:1};
 const inBlk=w=>w%8+1;
 const phase=w=>{const b=inBlk(w);return b===1?'Ripresa, RIR +1':b===8?'Scarico, metà serie':'Progressione'};
 const lastBw=()=>{for(const s of sess().reverse())if(s.bw)return s.bw;return 70};
-function histOf(id,v,before){return sess().filter(s=>!s.deload&&s.status==='done'&&s.id!==before?.id&&(!before||s.date<before.date||(s.date===before.date&&(s.startedAt||0)<(before.startedAt||0)))&&s.items?.[id]?.sets?.length&&(s.items[id].var||'')===(v||'')).map(s=>({id:s.id,date:s.date,week:s.week,bw:s.bw||lastBw(),sets:s.items[id].sets}))}
+function histOf(id,v,before){return sess().filter(s=>!s.deload&&s.status==='done'&&s.id!==before?.id&&(!before||s.date<before.date||(s.date===before.date&&(s.startedAt||0)<(before.startedAt||0)))&&s.items?.[id]?.sets?.length&&cur(id,s.items[id].var)===cur(id,v)).map(s=>({id:s.id,date:s.date,week:s.week,bw:s.bw||lastBw(),sets:s.items[id].sets}))}
 const coachFor=(day,date)=>[...S.coach].filter(c=>!c.day||c.day===day).sort((a,b)=>(a.createdAt||'')<(b.createdAt||'')?1:-1)[0];
 const rirT=(e,i,s)=>{const b=e.rir[Math.min(i,e.rir.length-1)];return s?.deload?4:b+(s&&!e.bw&&inBlk(s.week)===1?1:0)};
 const nSets=(e,s)=>s?.deload?Math.ceil(e.sets/2):e.sets;
@@ -148,7 +148,7 @@ function plan4(e,s){const v=s?.items?.[e.id]?.var||'',h=histOf(e.id,v,s),a=advis
 /* ---- archivio sul dispositivo ----
    IndexedDB è l'archivio. Ogni modifica passa prima da un registro sincrono in localStorage (wal),
    così una serie appena toccata non si perde se iOS chiude l'app a metà scrittura. */
-const APP='1.0.0',DBN='registro-allenamento',clone=o=>JSON.parse(JSON.stringify(o));
+const APP='1.0.1',DBN='registro-allenamento',clone=o=>JSON.parse(JSON.stringify(o));
 let wal=rd('reg1.wal')||{},busy=false,retry=0,again=false;
 const openDb=()=>new Promise((ok,no)=>{let r;try{r=indexedDB.open(DBN,1)}catch(e){return no(e)}const t=setTimeout(()=>no(new Error('timeout')),8000);
   r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('sessions',{keyPath:'id'});d.createObjectStore('kv');d.createObjectStore('copie',{keyPath:'at'})};
@@ -314,7 +314,7 @@ const cleanCoach=c=>c&&typeof c==='object'&&str(c.text)?{id:str(c.id,64)||String
 function okPlan(p){try{return nOr(p.v,0,1)&&Object.keys(p.days).length>0&&Object.entries(p.days).every(([k,d])=>okId(k)&&typeof d.name==='string'&&d.ex.length&&d.ex.every(e=>okId(e.id)&&typeof e.name==='string'&&e.sets>=1&&e.sets<=12&&e.lo>=1&&e.hi>=e.lo&&e.inc>0&&Array.isArray(e.rir)&&e.rir.length&&e.rir.every(r=>nOr(r,null,0,5)!=null)&&Array.isArray(e.alt)&&e.m&&typeof e.unit==='string'&&nOr(e.rest)!=null))}catch(e){return false}}
 function parseCsv(t){t=t.replace(/^﻿/,'');const sep=(t.split('\n')[0].match(/;/g)||[]).length>=3?';':',',R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===sep){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c.replace(/\r$/,''));R.push(r)}return R.filter(x=>x.some(y=>y!==''))}
 function fromCsv(t){const R=parseCsv(t),H=R[0]?.map(x=>x.trim())||[],ix=n=>H.indexOf(n),need=['Data','Giorno','Esercizio','Kg','Ripetizioni','RIR'];if(need.some(n=>ix(n)<0))return null;const g=(r,n)=>{const i=ix(n);return i<0?'':String(r[i]??'').replace(/^'(?=[=+@\-])/,'')},N=x=>x===''?null:pn(x),O={};let bad=0;
-  for(const r of R.slice(1)){const date=g(r,'Data'),day=Object.keys(PLAN.days).find(k=>PLAN.days[k].name===g(r,'Giorno')),e=day&&PLAN.days[day].ex.find(x=>x.name===g(r,'Esercizio'));if(!okDate(date)||!e){bad++;continue}
+  for(const r of R.slice(1)){const date=g(r,'Data'),day=Object.keys(PLAN.days).find(k=>PLAN.days[k].name===g(r,'Giorno')),e=day&&PLAN.days[day].ex.find(x=>x.name===g(r,'Esercizio')||x.was?.includes(g(r,'Esercizio')));if(!okDate(date)||!e){bad++;continue}
     const vr=g(r,'Variante'),set=cleanSet({kg:N(g(r,'Kg')),reps:N(g(r,'Ripetizioni')),rir:g(r,'RIR')==='4+'?4:N(g(r,'RIR')),tr:g(r,'RIR previsto')==='4+'?4:N(g(r,'RIR previsto')),lo:e.lo,hi:e.hi,rp:N(g(r,'Recupero previsto (s)')),rest:N(g(r,'Recupero effettivo (s)')),tec:g(r,'Tecnica'),dol:g(r,'Dolore')==='sì',note:g(r,'Note serie'),fix:g(r,'Corretta')==='sì',drop:g(r,'Dropset kg')?{kg:N(g(r,'Dropset kg')),reps:N(g(r,'Dropset rep'))}:null});if(!set){bad++;continue}
     const id=date+'_'+day,s=O[id]||={id,date,day,dayName:PLAN.days[day].name,week:N(g(r,'Settimana'))||1,deload:g(r,'Scarico')==='sì',status:'done',startedAt:D(date).getTime(),endedAt:null,bw:N(g(r,'Peso corporeo')),sonno:N(g(r,'Sonno')),energia:N(g(r,'Energia')),note:'',items:{},updatedAt:D(date).getTime()};
     const it=s.items[e.id]||={var:vr&&vr!==e.pick?.[0].l?vr:null,note:g(r,'Note esercizio'),sets:[]};it.sets.push(set)}

@@ -34,7 +34,7 @@ Eliminare l'app dalla schermata Home può eliminare anche i dati: prima salva un
 - Backup `.json` dell'app.
 - CSV esportato dall'app o dal registro precedente.
 - Indicazioni: `{"type":"indicazioni","day":"A","text":"...","targets":{"panca":{"kg":57.5,"reps":[6,6,6],"note":"..."}}}`
-- Scheda nuova: `{"type":"scheda","plan":{"v":4,"days":{...}}}`, con `v` più alto di quello attuale. Non cambiare gli `id` degli esercizi: legano lo storico.
+- Scheda nuova: `{"type":"scheda","plan":{"v":5,"days":{...}}}`, con `v` più alto di quello attuale. Non cambiare gli `id` degli esercizi: legano lo storico.
 
 ## Aggiornarla
 
