@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Registro allenamento</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self';connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta name="description" content="Registro di allenamento personale: serie, carichi, RIR, recuperi e progressione. Funziona anche offline.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b49c9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Allenamento">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="preload" href="barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="top"></div>
+<div id="off" class="off" hidden></div>
+<main id="m"><div class="hdr"><div class="w"><h1>Registro allenamento</h1><p>Apro i tuoi dati…</p></div></div><noscript><p class="pad">Per usare il registro attiva JavaScript nelle impostazioni di Safari.</p></noscript></main>
+<div id="upd"><div class="row sp w"><span>È pronta una nuova versione.</span><button data-a="upgo">Aggiorna</button></div></div>
+<div id="tm" role="timer"><div class="fill" style="width:0"></div><div class="row sp w"><span class="n" id="tt">0:00</span><span class="sm" id="tl" style="flex:1"></span><button data-a="t30">+30 s</button><button data-a="tgo">Inizio serie</button></div></div>
+<nav id="nav" aria-label="Sezioni"><button data-a="tab" data-v="oggi">Oggi</button><button data-a="tab" data-v="storico">Storico</button><button data-a="tab" data-v="progressi">Progressi</button><button data-a="tab" data-v="scheda">Scheda</button></nav>
+<div id="sh" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
